@@ -61,7 +61,7 @@
 }
 
 .signup-input {
-  flex: 1 1 220px;
+  flex: 1 1 340px;
   min-width: 0;
   padding: 12px 16px;
   border: 2px solid var(--cove-line);
@@ -388,6 +388,10 @@
   text-decoration: none;
 }
 
+.made-by + .contact {
+  margin-top: 2px;
+}
+
 .made-by a:hover {
   text-decoration: underline;
 }
@@ -487,11 +491,11 @@
 @media (min-width: 1080px) {
   .layout-split.art-wide main,
   .layout-split.art-wide .site-header {
-    max-width: 1180px;
+    max-width: 1260px;
   }
 
   .layout-split.art-wide .waitlist {
-    grid-template-columns: 1.3fr 1fr;
+    grid-template-columns: 1.6fr 1fr;
   }
 
   .layout-split.art-wide .app-art {
