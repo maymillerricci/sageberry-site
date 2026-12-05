@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sageberry: a trivia game set in little illustrated worlds</title>
+  <meta name="description" content="A trivia game set in little illustrated worlds. Journey along the trail and try to name everything on each list, learning as you go. Join the waitlist.">
+  <link rel="icon" href="sageberry-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Quicksand:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="waitlist.css">
+</head>
+<body class="layout-split art-wide">
+  <div class="sky" aria-hidden="true">
+    <span class="twinkle" style="top: 34px; left: 8%; animation-delay: 0s"></span>
+    <span class="twinkle" style="top: 18px; left: 46%; animation-delay: 1.3s"></span>
+    <span class="twinkle" style="top: 120px; left: 62%; animation-delay: 2.6s"></span>
+    <span class="twinkle" style="top: 60px; left: 88%; animation-delay: 0.7s"></span>
+    <span class="twinkle" style="top: 230px; left: 4%; animation-delay: 3.4s"></span>
+    <span class="twinkle" style="top: 300px; left: 95%; animation-delay: 1.9s"></span>
+    <span class="twinkle" style="top: 170px; left: 78%; animation-delay: 4.1s"></span>
+  </div>
+
+  <header class="site-header small">
+    <a class="brand" href="https://twinklecove.com/">
+      <img class="brand-logo" src="images/logo.svg" alt="">
+      <span class="brand-name">Twinklecove</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="waitlist">
+      <img class="app-art" src="sageberry-map.webp" alt="A paper-cut meadow map with snowy mountains, and a trail of six numbered level stops winding over a river to a striped hot-air balloon">
+      <div class="waitlist-body">
+        <span class="badge">Coming soon</span>
+        <h1 class="app-name"><img class="app-mark" src="sageberry-sprig.svg" alt="">Sageberry</h1>
+        <p class="app-pitch">A trivia game set in little illustrated worlds. Journey along the trail and try to name everything on each list, learning as you go.</p>
+
+        <form class="signup" data-signup data-kit-form="10288443">
+          <label class="visually-hidden" for="email">Your email</label>
+          <div class="signup-row">
+            <input class="signup-input" id="email" name="email_address" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="signup-button" type="submit">Join the waitlist</button>
+          </div>
+          <div class="honey" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="signup-error" role="alert" hidden>Something went wrong. Please try again in a moment.</p>
+          <p class="signup-promise">I'll only use your email to tell you when Sageberry is ready. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 class="how-title" id="how-title">How it works</h2>
+      <p class="how-intro">Sageberry is a curated trail through trivia, one little world at a time.</p>
+      <div class="how-grid three">
+        <div class="how-item">
+          <h3>A world for each topic</h3>
+          <p>Each topic gets its own little illustrated map, with a trail of levels to play in any order.</p>
+        </div>
+        <div class="how-item">
+          <h3>Name them all</h3>
+          <p>The general knowledge that comes up again and again: things like countries, presidents, and sports teams. Name each item on the list to beat the level.</p>
+        </div>
+        <div class="how-item">
+          <h3>No timers, no lives</h3>
+          <p>Stuck? Give up to see what you missed, then try again whenever you like.</p>
+        </div>
+      </div>
+      <p class="how-outro">Learn as you go, and before long you'll be the one everyone wants on their trivia team.</p>
+    </section>
+
+    <p class="made-by">Made by May at <a href="https://twinklecove.com/">Twinklecove</a>, a home for cozy, playful tools and games.</p>
+
+  </main>
+
+  <div class="cove" aria-hidden="true"></div>
+
+  <script>
+    const root = document.documentElement;
+    const matchOverscroll = () => {
+      root.classList.toggle("near-bottom", window.scrollY + window.innerHeight / 2 > root.scrollHeight / 2);
+    };
+    window.addEventListener("scroll", matchOverscroll, {passive: true});
+    matchOverscroll();
+
+    document.querySelectorAll("[data-signup]").forEach((form) => {
+      const showDone = () => {
+        const done = document.createElement("p");
+        done.className = "signup-done";
+        done.textContent = "You're on the list! I'll email you when Sageberry is ready.";
+        form.replaceWith(done);
+      };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (form.elements.website.value) {
+          showDone();
+          return;
+        }
+
+        const button = form.querySelector("button");
+        const error = form.querySelector(".signup-error");
+        button.disabled = true;
+        error.hidden = true;
+
+        try {
+          const body = new FormData();
+          body.append("email_address", form.elements.email_address.value);
+          const response = await fetch(`https://app.kit.com/forms/${form.dataset.kitForm}/subscriptions`, {
+            method: "POST",
+            headers: {Accept: "application/json"},
+            body
+          });
+          const result = await response.json();
+          if (result.status !== "success") throw new Error(result.status);
+          showDone();
+        } catch {
+          error.hidden = false;
+          button.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

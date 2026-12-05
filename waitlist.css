@@ -1,0 +1,505 @@
+.site-header.small {
+  padding-top: 28px;
+}
+
+.site-header.small .brand-logo {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 0 0 2px rgba(255, 246, 224, 0.9), 0 0 18px rgba(255, 201, 74, 0.3);
+}
+
+.site-header.small .brand {
+  gap: 10px;
+}
+
+.site-header.small .brand-name {
+  font-size: 26px;
+}
+
+.waitlist {
+  margin: 36px auto 0;
+}
+
+.app-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.app-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--cove-night);
+}
+
+.app-pitch {
+  margin: 10px 0 0;
+  font-size: 19px;
+  color: var(--cove-muted);
+}
+
+.signup {
+  margin-top: 24px;
+}
+
+.signup-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--cove-night);
+}
+
+.signup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.signup-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--cove-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cove-ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+.signup-input:focus {
+  outline: none;
+  border-color: var(--cove-dusk);
+  box-shadow: 0 0 0 3px rgba(138, 146, 226, 0.3);
+}
+
+.signup-button {
+  flex: 0 0 auto;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cove-royal);
+  color: var(--cove-cream);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.signup-button:hover {
+  background: #3d31a8;
+  transform: translateY(-1px);
+}
+
+.signup-promise {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--cove-muted);
+}
+
+.signup-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.signup-error {
+  margin: 10px 0 0;
+  color: var(--cove-night);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.signup-done {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--cove-glow);
+  color: var(--cove-night);
+  font-weight: 700;
+}
+
+.honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.privacy {
+  margin: 28px auto 0;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cove-night);
+}
+
+.privacy h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.privacy p {
+  margin: 0;
+}
+
+.privacy a {
+  color: var(--cove-royal);
+  font-weight: 700;
+}
+
+/* A: one big card */
+.layout-card .waitlist {
+  max-width: 560px;
+  overflow: hidden;
+  background: var(--cove-card);
+  border: 1px solid var(--cove-line);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(35, 29, 110, 0.15);
+}
+
+.layout-card .waitlist-body {
+  padding: 24px 28px 28px;
+}
+
+.layout-card .privacy {
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+}
+
+/* B: art beside a card */
+.layout-split .waitlist {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.layout-split .app-art {
+  border-radius: 20px;
+  box-shadow: 0 0 0 4px rgba(255, 246, 224, 0.85), 0 14px 40px rgba(20, 14, 80, 0.35);
+}
+
+.layout-split .waitlist-body {
+  padding: 24px 26px;
+  background: var(--cove-card);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(35, 29, 110, 0.15);
+}
+
+.layout-split .app-name {
+  font-size: 38px;
+}
+
+.layout-split .privacy {
+  max-width: none;
+  margin-top: 32px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+}
+
+/* C: art floats on the sky, text in cream */
+.layout-open .waitlist {
+  max-width: 640px;
+  text-align: center;
+}
+
+.layout-open .app-art {
+  border-radius: 18px;
+  box-shadow: 0 0 0 4px rgba(255, 246, 224, 0.85), 0 0 60px rgba(255, 201, 74, 0.25), 0 18px 50px rgba(20, 14, 80, 0.4);
+}
+
+.layout-open .waitlist-body {
+  margin-top: 28px;
+}
+
+.layout-open .app-name {
+  color: var(--cove-cream);
+  font-size: 52px;
+}
+
+.layout-open .app-pitch {
+  max-width: 520px;
+  margin: 10px auto 0;
+  color: #eef0ff;
+}
+
+.layout-open .signup {
+  max-width: 520px;
+  margin: 24px auto 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 22px;
+  text-align: left;
+}
+
+.layout-open .signup-promise {
+  color: var(--cove-night);
+}
+
+.layout-open .privacy {
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .layout-split .waitlist {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .app-name,
+  .layout-split .app-name {
+    font-size: 34px;
+  }
+
+  .layout-open .app-name {
+    font-size: 40px;
+  }
+
+  .layout-card .waitlist-body,
+  .layout-split .waitlist-body {
+    padding: 20px;
+  }
+
+  .signup-button {
+    flex: 1 1 100%;
+  }
+}
+
+.fineprint {
+  width: fit-content;
+  max-width: 100%;
+  margin: 24px auto 0;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: var(--cove-night);
+  font-size: 14px;
+  text-align: center;
+}
+
+.layout-split .waitlist {
+  align-items: stretch;
+}
+
+.layout-split .app-art {
+  align-self: center;
+}
+
+.layout-split .waitlist-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .fineprint {
+    border-radius: 16px;
+  }
+}
+
+.how {
+  margin-top: 40px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(35, 29, 110, 0.12);
+}
+
+.how-title {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--cove-royal);
+  color: var(--cove-cream);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.how-item {
+  padding: 16px 20px 18px;
+  background: var(--cove-card);
+  border-radius: 16px;
+}
+
+.how-item h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--cove-night);
+}
+
+.how-item p {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--cove-muted);
+}
+
+.how-note {
+  margin: 16px 0 0;
+  color: var(--cove-night);
+  font-size: 16px;
+}
+
+.made-by {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--cove-night);
+  font-size: 15px;
+}
+
+.made-by a {
+  color: var(--cove-royal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.made-by a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .how {
+    padding: 20px 16px;
+  }
+
+  .how-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.how-intro {
+  margin: 0 0 18px;
+  color: var(--cove-night);
+  font-size: 18px;
+}
+
+.layout-split main,
+.layout-split .site-header {
+  max-width: 1100px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.how-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.how-outro {
+  margin: 20px 0 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--cove-night);
+}
+
+.how-join {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.app-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-mark {
+  width: 44px;
+  height: 44px;
+  transform: translateY(-0.12em);
+}
+
+.waitlist-body .badge {
+  align-self: flex-start;
+  margin-bottom: 16px;
+}
+
+
+.layout-split .app-pitch {
+  font-size: clamp(16px, 1.55vw, 19px);
+}
+
+.layout-split .app-name {
+  font-size: clamp(30px, 3.2vw, 38px);
+}
+
+@media (max-width: 1079px) {
+  .layout-split .waitlist {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    gap: 20px;
+  }
+}
+
+.art-wide .app-art {
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 1080px) {
+  .layout-split.art-wide main,
+  .layout-split.art-wide .site-header {
+    max-width: 1180px;
+  }
+
+  .layout-split.art-wide .waitlist {
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .layout-split.art-wide .app-art {
+    align-self: stretch;
+    height: 100%;
+  }
+
+  .how-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
